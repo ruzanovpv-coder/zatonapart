@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ru" id="top">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Key Apartments | Краткосрочная аренда апартаментов</title>
+  <meta
+    name="description"
+    content="Velvet Key Apartments: стильные апартаменты для посуточной аренды. Прямое бронирование без посредников, премиальный сервис и выгодные тарифы."
+  />
+  <link rel="stylesheet" href="style.css" />
+
+    .skip-link {
+      position: absolute;
+      left: 10px;
+      top: -40px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      z-index: 2000;
+    }
+
+    .skip-link:focus-visible {
+      top: 10px;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.35em;
+      line-height: 1.1;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4.4vw, 4rem);
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+    }
+
+    p {
+      margin: 0 0 1em;
+      color: #534335;
+      font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+    }
+
+    section {
+      padding: 82px 0;
+      position: relative;
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.76rem;
+      color: var(--primary-deep);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 13px 22px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(125deg, var(--primary) 0%, #7f9158 100%);
+      box-shadow: 0 14px 30px rgba(111, 127, 74, 0.3);
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(111, 127, 74, 0.36);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      background: rgba(255, 255, 255, 0.8);
+      transform: translateY(-2px);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--secondary);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 241, 232, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-wrap {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 1.22rem;
+      white-space: nowrap;
+    }
+
+    .logo strong {
+      color: var(--primary);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 0.83rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.24s ease;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    #nav-toggle {
+      display: none;
+    }
+
+    .burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .burger-line,
+    .burger-line::before,
+    .burger-line::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      content: "";
+      position: relative;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .burger-line::before {
+      position: absolute;
+      top: -6px;
+    }
+
+    .burger-line::after {
+      position: absolute;
+      top: 6px;
+    }
+
+    .header-cta {
+      margin-left: 10px;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      padding: 110px 0 72px;
+      background:
+        linear-gradient(120deg, rgba(60, 46, 34, 0.38), rgba(60, 46, 34, 0.22)),
+        url("https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=1920&q=80");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+    }
+
+    .hero-inner {
+      position: relative;
+    }
+
+    .hero-card {
+      width: min(700px, 100%);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 24px;
+      padding: clamp(22px, 4.2vw, 42px);
+      box-shadow: 0 25px 70px rgba(10, 9, 8, 0.28);
+      backdrop-filter: blur(14px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-card p {
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .hero-scroll {
+      margin-top: 26px;
+      width: 24px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.74);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .hero-scroll::after {
+      content: "";
+      width: 4px;
+      height: 10px;
+      background: #fff;
+      border-radius: 999px;
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      transform: translateX(-50%);
+      animation: pulse 1.9s ease infinite;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: float 7.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .blob.a {
+      width: 180px;
+      height: 180px;
+      right: -26px;
+      top: -18px;
+      background: radial-gradient(circle, rgba(201, 137, 82, 0.62), rgba(201, 137, 82, 0));
+    }
+
+    .blob.b {
+      width: 130px;
+      height: 130px;
+      left: -20px;
+      bottom: -22px;
+      background: radial-gradient(circle, rgba(111, 127, 74, 0.7), rgba(111, 127, 74, 0));
+      animation-delay: 1s;
+    }
+
+    .apartments::before,
+    .contacts::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: var(--noise);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .apartments-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .apartment-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .apartment-card:hover,
+    .apartment-card:focus-within {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 24px 64px rgba(60, 46, 34, 0.22);
+    }
+
+    .apartment-cover {
+      overflow: hidden;
+      height: 210px;
+    }
+
+    .apartment-cover img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .apartment-card:hover .apartment-cover img {
+      transform: scale(1.06);
+    }
+
+    .apartment-body {
+      padding: 16px 16px 18px;
+    }
+
+    .card-btn {
+      width: 100%;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.55));
+      color: var(--text);
+    }
+
+    .card-btn:hover,
+    .card-btn:focus-visible {
+      background: linear-gradient(120deg, var(--secondary), #d69a66);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .services {
+      background: linear-gradient(180deg, #f2e7d6 0%, #f8f2e8 100%);
+    }
+
+    .services-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 24px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 16px;
+      transition: color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(130deg, rgba(111, 127, 74, 0.11), rgba(201, 137, 82, 0.16));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .service-card:hover,
+    .service-card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(111, 127, 74, 0.45);
+    }
+
+    .service-card:hover::before,
+    .service-card:focus-within::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      stroke: var(--primary);
+      stroke-width: 1.7;
+      fill: none;
+      transition: stroke 0.25s ease;
+    }
+
+    .service-card:hover .service-icon {
+      stroke: var(--secondary);
+    }
+
+    .reviews {
+      background: linear-gradient(180deg, #fffaf2 0%, #f7eee1 100%);
+    }
+
+    .reviews-grid {
+      margin-top: 22px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .review-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 14px 40px rgba(60, 46, 34, 0.1);
+      padding: 18px;
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .review-head img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(60, 46, 34, 0.18);
+    }
+
+    .stars {
+      letter-spacing: 0.08em;
+      color: #a66a33;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .contacts {
+      background: linear-gradient(145deg, #4c3a2f 0%, #60493b 52%, #3e2f25 100%);
+      color: #f9f2e7;
+    }
+
+    .contacts h2,
+    .contacts h3,
+    .contacts .section-kicker {
+      color: #fff;
+    }
+
+    .contacts p,
+    .contact-panel {
+      color: #f4e7d6;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-card,
+    .contact-panel {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      padding: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff5ea;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font: inherit;
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(255, 245, 234, 0.8);
+    }
+
+    .field input:invalid,
+    .field textarea:invalid {
+      border-color: rgba(255, 184, 157, 0.8);
+    }
+
+    .info-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .info-icon {
+      width: 20px;
+      height: 20px;
+      stroke: #ffd8b2;
+      stroke-width: 1.8;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.24s ease, background-color 0.24s ease;
+    }
+
+    .socials a:hover,
+    .socials a:focus-visible {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .socials svg {
+      width: 18px;
+      height: 18px;
+      stroke: #fff;
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 19, 14, 0.66);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 1500;
+      padding: 14px;
+    }
+
+    .modal:target {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: min(520px, 100%);
+      background: #fff8ef;
+      border: 1px solid var(--sand-deep);
+      border-radius: 16px;
+      box-shadow: 0 24px 70px rgba(46, 33, 24, 0.26);
+      padding: 22px;
+      position: relative;
+    }
+
+    .modal-dialog p {
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      background: #fff;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .site-footer {
+      background: linear-gradient(120deg, var(--primary) 0%, #7c8d56 100%);
+      color: #fff;
+      padding: 32px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      align-items: start;
+    }
+
+    .site-footer p,
+    .site-footer a {
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .to-top svg {
+      width: 16px;
+      height: 16px;
+      stroke: #fff;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.04); opacity: 0.88; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    @media (max-width: 1024px) {
+      .header-cta {
+        display: none;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        background-attachment: scroll;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+
+      .main-nav {
+        position: fixed;
+        inset: 74px 0 auto 0;
+        background: rgba(255, 250, 241, 0.98);
+        border-bottom: 1px solid var(--line);
+        padding: 16px;
+        transform: translateY(-110%);
+        opacity: 0;
+        transition: transform 0.26s ease, opacity 0.26s ease;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      /* Checkbox hack для mobile-меню без JS */
+      #nav-toggle:checked ~ .main-nav {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      #nav-toggle:checked + .burger .burger-line {
+        background: transparent;
+      }
+
+      #nav-toggle:checked + .burger .burger-line::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      #nav-toggle:checked + .burger .burger-line::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .hero-card {
+        border-radius: 18px;
+      }
+
+      .apartment-cover {
+        height: 190px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к контенту</a>
+
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="#top" class="logo" aria-label="Velvet Key Apartments">
+        Velvet <strong>Key</strong>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" aria-label="Открыть меню" />
+      <label class="burger" for="nav-toggle" aria-hidden="true">
+        <span class="burger-line"></span>
+      </label>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#top">Главная</a></li>
+          <li><a class="nav-link" href="#apartments">Апартаменты</a></li>
+          <li><a class="nav-link" href="#services">Услуги</a></li>
+          <li><a class="nav-link" href="#reviews">Отзывы</a></li>
+          <li><a class="nav-link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary header-cta" href="#booking-modal" aria-label="Открыть окно бронирования">Забронировать</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <article class="hero-card">
+          <span class="section-kicker">Ваш дом в городе</span>
+          <h1 id="hero-title">Velvet Key Apartments</h1>
+          <p>
+            Премиальные апартаменты для коротких поездок: уютные интерьеры, быстрый заезд, прямое бронирование без комиссий
+            и продуманный сервис для отдыха и работы.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#apartments" aria-label="Перейти к предложениям">Найти квартиру</a>
+            <a class="btn btn-ghost" href="#booking-modal" aria-label="Открыть форму бронирования">Быстрая заявка</a>
+          </div>
+          <div class="hero-scroll" aria-hidden="true"></div>
+          <div class="blob a" aria-hidden="true"></div>
+          <div class="blob b" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="apartments" id="apartments" aria-labelledby="apartments-title">
+      <div class="container">
+        <span class="section-kicker">Предложения</span>
+        <h2 id="apartments-title">Апартаменты под ваш сценарий поездки</h2>
+        <p>Каждый вариант подготовлен для прямого бронирования и комфортного проживания от 2 ночей.</p>
+
+        <div class="apartments-grid">
+          <article class="apartment-card">
+            <div class="apartment-cover">
+            <img
+              src="optimized/гостиная (1).webp"
+              alt="Евродвушка Deluxe - гостиная"
+              loading="lazy"
+              width="800"
+              height="533"
+            />
+            </div>
+            <div class="apartment-body">
+              <h3>Евродвушка Deluxe</h3>
+              <p>2-4 гостя, от 2 ночей, smart-TV, рабочая зона, бесконтактный заезд.</p>
+              <a href="#booking-modal" class="btn card-btn" aria-label="Запросить детали по евродвушке">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="apartment-card">
+            <div class="apartment-cover">
+            <img
+              src="optimized/гостиная (4).webp"
+              alt="Двушка City View - гостиная"
+              loading="lazy"
+              width="800"
+              height="533"
+            />
+            </div>
+            <div class="apartment-body">
+              <h3>Двушка City View</h3>
+              <p>4-6 гостей, балкон, кофе-станция, отдельная спальня, центр города.</p>
+              <a href="#booking-modal" class="btn card-btn" aria-label="Запросить детали по двушке">Подробнее</a>
+            </div>
+          </article>
+
+          <article class="apartment-card">
+            <div class="apartment-cover">
+            <img
+              src="optimized/гостиная (6).webp"
+              alt="Трешка Family - гостиная"
+              loading="lazy"
+              width="800"
+              height="533"
+            />
+            </div>
+            <div class="apartment-body">
+              <h3>Трешка Family</h3>
+              <p>6-8 гостей, просторная кухня, вид на город, идеальна для семьи или команды.</p>
+              <a href="#booking-modal" class="btn card-btn" aria-label="Запросить детали по трешке">Подробнее</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <span class="section-kicker">Удобства</span>
+        <h2 id="services-title">Сервис, который экономит ваше время</h2>
+        <p>Все включено в тариф прямого бронирования, без скрытых платежей.</p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <img
+              src="optimized/гостиная (1).webp"
+              alt="Wi-Fi 500 Мбит/с - рабочая зона"
+              loading="lazy"
+              width="200"
+              height="133"
+            />
+            <h3>Wi-Fi 500 Мбит/с</h3>
+            <p>Стабильный интернет для звонков, стриминга и удаленной работы.</p>
+          </article>
+
+          <article class="service-card">
+            <img
+              src="optimized/улица.webp"
+              alt="Парковка - вид на улицу"
+              loading="lazy"
+              width="200"
+              height="133"
+            />
+            <h3>Парковка</h3>
+            <p>Закрытый паркинг и инструкции по заезду перед вашим прибытием.</p>
+          </article>
+
+          <article class="service-card">
+            <img
+              src="optimized/ванная (1).webp"
+              alt="Ежедневная уборка - ванная комната"
+              loading="lazy"
+              width="200"
+              height="133"
+            />
+            <h3>Ежедневная уборка</h3>
+            <p>Чистота, свежие полотенца и контроль качества после каждого визита.</p>
+          </article>
+
+          <article class="service-card">
+            <img
+              src="optimized/улица.webp"
+              alt="Трансфер - вид на улицу"
+              loading="lazy"
+              width="200"
+              height="133"
+            />
+            <h3>Трансфер</h3>
+            <p>Встреча из аэропорта и поездки по городу по фиксированному тарифу.</p>
+          </article>
+
+          <article class="service-card">
+            <img
+              src="optimized/коридор.webp"
+              alt="Консьерж 24/7 - коридор"
+              loading="lazy"
+              width="200"
+              height="133"
+            />
+            <h3>Консьерж 24/7</h3>
+            <p>Помощь с маршрутами, ресторанами и любыми бытовыми вопросами.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <span class="section-kicker">Репутация</span>
+        <h2 id="reviews-title">Что говорят гости</h2>
+        <p>Мы фокусируемся на деталях, поэтому высокий рейтинг стабилен круглый год.</p>
+
+        <div class="reviews-grid">
+          <article class="review-card" aria-label="Отзыв Алены">
+            <div class="review-head">
+              <img
+                src="optimized/гостиная (1).webp"
+                alt="Гость Алена - гостиная"
+                loading="lazy"
+                width="80"
+                height="80"
+              />
+              <div>
+                <strong>Алена, Москва</strong>
+                <div class="stars" aria-hidden="true">★★★★★</div>
+              </div>
+            </div>
+            <p>Очень чисто, мягкий свет и отличный текстиль. Бронировали напрямую, ответили за 7 минут.</p>
+          </article>
+
+          <article class="review-card" aria-label="Отзыв Никиты">
+            <div class="review-head">
+              <img
+                src="optimized/гостиная (4).webp"
+                alt="Гость Никита - гостиная"
+                loading="lazy"
+                width="80"
+                height="80"
+              />
+              <div>
+                <strong>Никита, Казань</strong>
+                <div class="stars" aria-hidden="true">★★★★★</div>
+              </div>
+            </div>
+            <p>Реальные фото совпадают. Порадовали бесконтактный заезд и быстрый Wi-Fi для рабочих звонков.</p>
+          </article>
+
+          <article class="review-card" aria-label="Отзыв Ирины">
+            <div class="review-head">
+              <img
+                src="optimized/гостиная (6).webp"
+                alt="Гость Ирина - гостиная"
+                loading="lazy"
+                width="80"
+                height="80"
+              />
+              <div>
+                <strong>Ирина, Екатеринбург</strong>
+                <div class="stars" aria-hidden="true">★★★★★</div>
+              </div>
+            </div>
+            <p>Семейный отдых удался: все продумано для детей и взрослых, от посуды до шумоизоляции.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <span class="section-kicker">Прямое бронирование</span>
+        <h2 id="contacts-title">Оставьте заявку, и мы подберем лучший вариант</h2>
+        <p>Без посредников, с гибкими условиями заселения и прозрачной стоимостью.</p>
+
+        <div class="contact-grid">
+          <article class="form-card">
+            <h3>Форма запроса</h3>
+            <form class="form-grid" action="#" method="post" aria-label="Форма бронирования">
+              <div class="field">
+                <label for="name">Имя</label>
+                <input id="name" name="name" type="text" required placeholder="Ваше имя" />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@email.com" />
+              </div>
+              <div class="field">
+                <label for="checkin">Дата заезда</label>
+                <input id="checkin" name="checkin" type="date" required />
+              </div>
+              <div class="field">
+                <label for="checkout">Дата выезда</label>
+                <input id="checkout" name="checkout" type="date" required />
+              </div>
+              <div class="field">
+                <label for="message">Комментарий</label>
+                <textarea id="message" name="message" placeholder="Пожелания по району, количеству спален или сервису"></textarea>
+              </div>
+              <a href="#booking-modal" class="btn btn-primary" aria-label="Отправить запрос через модальное окно">Отправить запрос</a>
+            </form>
+          </article>
+
+          <aside class="contact-panel" aria-label="Контактная информация">
+            <h3>Контакты</h3>
+          <aside class="contact-panel" aria-label="Контактная информация">
+            <h3>Контакты</h3>
+            <div class="info-item">
+              <img
+                src="optimized/улица.webp"
+                alt="Телефонный номер - вид на улицу"
+                loading="lazy"
+                width="20"
+                height="20"
+              />
+              <span>+7 (812) 555-42-10</span>
+            </div>
+            <div class="info-item">
+              <img
+                src="optimized/улица.webp"
+                alt="Email - вид на улицу"
+                loading="lazy"
+                width="20"
+                height="20"
+              />
+              <span>hello@velvetkey.ru</span>
+            </div>
+            <div class="info-item">
+              <img
+                src="optimized/улица.webp"
+                alt="Адрес - вид на улицу"
+                loading="lazy"
+                width="20"
+                height="20"
+              />
+              <span>Санкт-Петербург, Лиговский пр., 67</span>
+            </div>
+            <p>Работаем ежедневно: 08:00-23:00</p>
+            <div class="socials" aria-label="Ссылки на соцсети">
+              <a href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="3"></circle><circle cx="17" cy="7" r="0.7"></circle></svg>
+              </a>
+              <a href="#" aria-label="Telegram">
+                <svg viewBox="0 0 24 24"><path d="M3 12l18-8-7 16-2-6-9-2z"></path></svg>
+              </a>
+              <a href="#" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M12 22a9 9 0 1 0-7.7-4.4L3 22l4.6-1.2A9 9 0 0 0 12 22z"></path></svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="booking-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <article class="modal-dialog">
+      <a class="modal-close" href="#top" aria-label="Закрыть модальное окно">×</a>
+      <h2 id="booking-title">Спасибо за заявку</h2>
+      <p>Мы получили ваш запрос. Менеджер Velvet Key свяжется с вами в течение 15 минут и предложит лучшие доступные варианты.</p>
+      <a href="#contacts" class="btn btn-primary" aria-label="Вернуться к контактам">Вернуться к форме</a>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Velvet Key Apartments</h3>
+        <p>Премиальная краткосрочная аренда. Прямое бронирование. Поддержка 24/7.</p>
+        <a class="to-top" href="#top" aria-label="Наверх страницы">
+          <svg viewBox="0 0 24 24"><path d="M12 5l7 8H5z"></path></svg>
+          Наверх
+        </a>
+      </div>
+      <div>
+        <h3>Разделы</h3>
+        <p><a href="#apartments">Апартаменты</a></p>
+        <p><a href="#services">Услуги</a></p>
+        <p><a href="#reviews">Отзывы</a></p>
+      </div>
+      <div>
+        <h3>Контакты</h3>
+        <p>+7 (812) 555-42-10</p>
+        <p>hello@velvetkey.ru</p>
+        <p>Санкт-Петербург, Лиговский пр., 67</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
